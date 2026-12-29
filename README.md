@@ -7,7 +7,7 @@ Isolated Sandbox Execution (sandbox_runner/): Runs untrusted repository code, un
 ML Test Prioritization (ml/): Ranks regression tests using trained XGBoost models signed with HMAC-SHA256 (MODEL_SIGNING_KEY), falling back cleanly to heuristic cold-start ordering when no model is present.
 Automated Program Repair (engine/repair/): Combines AST pinpointing, deterministic repair mutators, optional single-provider Google Gemini synthesis (GEMINI_API_KEY), strict PatchValidator AST/path guards, and ZeroObservedRegressionGate JUnit XML (defusedxml) verification before human PR approval.
 Async Operations & Web UI (backend/, frontend/): FastAPI async API backed by PostgreSQL 16 + Redis 7 + Celery worker/beat (including stuck-job and orphan-workspace reaping), paired with a React + TypeScript + Vite + self-hosted Monaco Code Studio frontend.
-#Repository Structure
+# Repository Structure
 .
 ├── backend/                # FastAPI API, SQLAlchemy models, Alembic migrations, Celery tasks & tests
 ├── engine/                 # Static analysis, test generation, SSRF/sandbox clients, APR pipeline
@@ -23,7 +23,7 @@ Async Operations & Web UI (backend/, frontend/): FastAPI async API backed by Pos
 ├── Makefile                # Convenience Docker, migration, test, and cleanup targets
 ├── ruff.toml               # Ruff linter configuration
 └── .env.example            # Environment variable template
-#Tech Stack
+# Tech Stack
 Backend & Workers: Python 3.11, FastAPI (>=0.168.3), SQLAlchemy 2 (asyncpg / Alembic), PostgreSQL 16, Redis 7, Celery (worker + beat), defusedxml, cryptography (>=51.0.1).
 Execution Sandbox: Ephemeral Docker containers managed via sandbox_runner + pinned docker-socket-proxy.
 Frontend: React 18, TypeScript, Vite, Tailwind CSS, Zustand, @monaco-editor/react + self-hosted monaco-editor.
